@@ -1,0 +1,93 @@
+﻿*{box-sizing:border-box}
+body{
+ --bg:#070e1c;--panel:#111e31ed;--line:#29394e;--ink:#f2f6ff;--muted:#a1b0c6;--mint:#56efc1;--track:#384960;
+ margin:0;min-height:100vh;color:var(--ink);font:16px "Segoe UI",sans-serif;
+ background:radial-gradient(ellipse at 50% 42%,#198c9126,transparent 65%),var(--bg)
+}
+body.claro{--bg:#edf6fa;--panel:#ffffffef;--line:#cedde5;--ink:#122436;--muted:#506379;--mint:#00765e;--track:#99acbc}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ondas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;color:var(--mint);opacity:.19;stroke-width:.8}
+header,header div,button,label,.resultado,#nivel,footer{display:flex;align-items:center}
+header{justify-content:space-between;padding:24px 5%}
+header div{font-size:24px;font-weight:750;letter-spacing:-1px}
+header svg{color:var(--mint);width:32px;height:32px;margin-right:9px}
+span,#cantidad,#copiar{color:var(--mint)}
+button,input,label{cursor:pointer}
+button{background:none;color:var(--muted);border:0;border-radius:10px;justify-content:center;padding:9px;transition:.2s}
+button:hover{background:#859abb24;color:var(--mint)}
+button:disabled{opacity:.5;cursor:default}
+#tema{border:1px solid var(--line);border-radius:50%;background:var(--panel)}
+#tema svg{margin:0;width:20px;height:20px;color:var(--ink)}
+main{width:min(540px,92%);margin:clamp(8px,7vh,90px) auto 24px}
+h1{text-align:center;font-size:clamp(28px,5vw,39px);letter-spacing:-.045em;margin:0 0 28px;line-height:1.14}
+section{padding:clamp(16px,4vw,32px);background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 65px #02091725;backdrop-filter:blur(16px)}
+.resultado{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:14px 10px 14px 18px}
+output{flex:1;overflow-wrap:anywhere;font:600 clamp(17px,3vw,25px)/1.4 Consolas,monospace;user-select:all}
+.numero{color:#89baff}.claro .numero{color:#2858b7}
+#nivel{gap:6px;margin:12px 0 24px;font-size:13px}
+i{height:5px;flex:1;border-radius:8px;background:var(--line)}
+b{margin-left:8px}
+label[for]{justify-content:space-between;font-weight:600}
+#cantidad{background:#23cb9f1c;padding:5px;width:62px;border:1px solid var(--line);border-radius:8px;font:inherit;text-align:center;cursor:text;appearance:textfield}
+#cantidad:focus{outline:2px solid var(--mint)}
+#cantidad::-webkit-inner-spin-button,#cantidad::-webkit-outer-spin-button{appearance:none;margin:0}
+input{appearance:none;margin:0}
+.ajuste{display:flex;align-items:center;gap:16px;margin:10px 0 18px}
+.ajuste button{width:40px;height:40px;border:1px solid var(--line);color:var(--mint);font-size:23px}
+#longitud{flex:1;min-width:0;height:6px;border-radius:9px;background:linear-gradient(to right,var(--mint) var(--p),var(--track) var(--p))}
+#longitud::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 5px #46edbd1c}
+fieldset{border:none;border-top:1px solid var(--line);padding:12px 0 20px;margin:0}
+legend{position:absolute;clip-path:inset(100%)}
+fieldset label{height:44px}
+small{margin-left:10px;font:14px Consolas,monospace;color:var(--muted)}
+fieldset input{margin-left:auto;background:var(--track);width:42px;height:24px;border-radius:20px;padding:4px}
+fieldset input:before{content:"";display:block;width:16px;height:16px;background:white;border-radius:50%;transition:.18s}
+fieldset input:checked{background:#53ebbc}
+fieldset input:checked:before{transform:translateX(18px);background:#082339}
+#generar{width:100%;background:#56efc1;color:#062925;font:bold 16px "Segoe UI",sans-serif;gap:10px;padding:16px;border-radius:12px}
+#generar:hover{filter:brightness(1.08)}
+footer,#aviso{justify-content:center;text-align:center;color:var(--muted);gap:7px;font-size:14px;margin-top:20px}
+footer svg{width:16px;color:var(--mint)}
+#aviso:empty,#raya{display:none}
+.oculta #raya{display:block}
+#aviso{color:var(--mint);animation:entrada .2s}
+@keyframes entrada{from{opacity:0;transform:translateY(4px)}}
+@media(max-height:850px){header{padding-block:14px}main{margin-top:6px}h1{margin-bottom:20px}}
+@media(max-width:500px){footer{font-size:12px}h1{font-size:32px}header{padding-block:16px}.resultado{padding:8px}button{padding:7px}}
+
+nav{display:grid;grid-template-columns:1.2fr 1.2fr .7fr;background:var(--bg);padding:5px;border-radius:14px;margin-bottom:18px}
+nav button{font:600 15px "Segoe UI",sans-serif;padding:11px 3px}
+nav [aria-pressed=true]{background:#36ddb91c;color:var(--mint);box-shadow:inset 0 0 0 1px #36ddb940}
+#unidad{color:inherit}
+#tipos{padding-bottom:10px}
+details{border-top:1px solid var(--line);margin-bottom:10px}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;color:var(--muted);padding:15px 0;font-weight:600;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:6px;transition:transform .2s}
+details[open] summary:after{transform:rotate(225deg)}
+summary:hover,details[open] summary{color:var(--mint)}
+details fieldset{border:0;padding:0 0 10px;min-width:0}
+details label{font-size:15px}
+details input[type=checkbox]{flex-shrink:0}
+#simbolos,select{background:var(--bg);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:10px;font-size:16px}
+#simbolos{width:100%;margin-bottom:12px;font-family:Consolas,monospace}
+#simbolos:disabled{opacity:.45}
+select{margin-left:auto}
+output{white-space:pre-wrap;min-width:0}
+.resultado button{flex-shrink:0}
+#copiar.listo svg{display:none}
+#copiar.listo:after{content:"✓";width:21px;font:bold 20px/21px sans-serif}
+#nivel i{transition:background-color .25s}
+@keyframes aparecer{from{opacity:0;filter:blur(3px)}}
+@keyframes fluir{to{transform:translateY(4%) scaleY(1.09)}}
+@media(prefers-reduced-motion:no-preference){
+  #ondas{animation:fluir 10s ease-in-out infinite alternate}
+  output span{animation:aparecer .17s backwards}
+  #copiar.listo:after,details[open]>fieldset,#paneles>div:not([hidden]){animation:entrada .24s}
+  #generar:active svg{transform:rotate(90deg)}
+  #generar svg{transition:transform .3s}
+}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important}}
+@media(max-width:430px){nav button{font-size:13px}details label{font-size:14px}small{font-size:12px;margin-left:5px}}
+@media(max-height:950px){main{margin-top:4px}section{padding-block:20px}fieldset label{height:39px}#nivel{margin-bottom:16px}}
+
