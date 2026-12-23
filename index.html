@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,11 +26,11 @@
   </div>
   <div id="nivel" title="Estimación de la entropía"><i></i><i></i><i></i><i></i><b></b></div>
   <label for="cantidad"><span id="unidad">Longitud</span>
-    <input id="cantidad" type="number" inputmode="numeric" min="8" max="64" value="16" title="De 8 a 64 caracteres">
+    <input id="cantidad" type="number" inputmode="numeric" min="8" max="21" value="8" title="De 8 a 21 caracteres">
   </label>
   <div class="ajuste">
     <button id="menos" aria-label="Reducir longitud en un carácter">−</button>
-    <input id="longitud" aria-label="Longitud" type="range" min="8" max="64" value="16">
+    <input id="longitud" aria-label="Longitud" type="range" min="8" max="21" value="8">
     <button id="mas" aria-label="Aumentar longitud en un carácter">+</button>
   </div>
   <div id="paneles">
@@ -39,7 +39,7 @@
     <label>Mayúsculas <small>A–Z</small><input type="checkbox" checked value="ABCDEFGHIJKLMNOPQRSTUVWXYZ"></label>
     <label>Minúsculas <small>a–z</small><input type="checkbox" checked value="abcdefghijklmnopqrstuvwxyz"></label>
     <label>Números <small>0–9</small><input type="checkbox" checked value="0123456789"></label>
-    <label>Símbolos <small>!@#</small><input type="checkbox" checked value="!@#$%&amp;*+-_=?.,:;()[]{}"></label>
+    <label>Símbolos <small>!@#</small><input type="checkbox" checked value="!#$%&*?.,"></label>
   </fieldset>
   <details><summary>Opciones avanzadas</summary>
     <fieldset>
